@@ -31,4 +31,31 @@ export interface EventItem {
 }
 
 /** 左侧导航面板标识 */
-export type PanelId = "calendar" | "schedule" | "exams" | "profile" | "goals" | "skills";
+export type PanelId = "calendar" | "schedule" | "exams" | "python" | "profile" | "goals" | "skills";
+
+/** 计算机二级 Python 选择题 */
+export interface PythonChoice {
+  id: string;
+  cat: string; // 章节
+  public?: boolean; // 是否公共基础知识
+  q: string;
+  options: string[];
+  ans: number; // 正确选项下标 0-3
+  explain: string;
+}
+
+/** 计算机二级 Python 操作题 */
+export interface PythonProblem {
+  id: string;
+  level: "基本操作" | "简单应用" | "综合应用";
+  title: string;
+  desc: string;
+  code: string;
+  answer: string;
+}
+
+/** Python 训练进度（localStorage） */
+export interface PythonProgress {
+  answered: Record<string, number>; // 题目 id -> 作答选项下标
+  exams: { date: string; score: number; total: number }[];
+}

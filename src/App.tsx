@@ -4,6 +4,7 @@ import Sidebar from "./components/Sidebar";
 import CalendarPage from "./pages/CalendarPage";
 import TimetablePage from "./pages/TimetablePage";
 import ExamsPage from "./pages/ExamsPage";
+import PythonTrainPage from "./pages/PythonTrainPage";
 import AcademicPage from "./pages/AcademicPage";
 import GoalsPage from "./pages/GoalsPage";
 import SkillsPage from "./pages/SkillsPage";
@@ -12,6 +13,7 @@ const PAGES: Record<PanelId, ComponentType> = {
   calendar: CalendarPage,
   schedule: TimetablePage,
   exams: ExamsPage,
+  python: PythonTrainPage,
   profile: AcademicPage,
   goals: GoalsPage,
   skills: SkillsPage,

@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Pyodide 运行时（构建时由 copy-pyodide.mjs 自动生成）
+public/pyodide
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

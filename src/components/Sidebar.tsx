@@ -9,6 +9,7 @@ const ITEMS: { id: PanelId; ico: string; label: string }[] = [
   { id: "calendar", ico: "▤", label: "日历日程" },
   { id: "schedule", ico: "▥", label: "大学课程表" },
   { id: "exams", ico: "⏱", label: "考试备战" },
+  { id: "python", ico: "🐍", label: "Python 二级训练" },
   { id: "profile", ico: "▦", label: "学业档案" },
   { id: "goals", ico: "◈", label: "目标与规划" },
   { id: "skills", ico: "✦", label: "技能与研究兴趣" },

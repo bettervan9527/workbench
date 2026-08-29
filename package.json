@@ -4,12 +4,15 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "predev": "node copy-pyodide.mjs",
     "dev": "vite",
+    "prebuild": "node copy-pyodide.mjs",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview"
   },
   "dependencies": {
+    "pyodide": "^0.26.4",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
   },
