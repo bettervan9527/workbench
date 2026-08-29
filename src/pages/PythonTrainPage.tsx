@@ -3,6 +3,7 @@ import { PYTHON_CHOICES, PYTHON_PROBLEMS, REAL_PAPERS, type RealPaper } from "..
 import { PLAN_20_DAYS, PLAN_TOTAL_DAYS } from "../data/plan";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import PythonRunBox from "../components/PythonRunBox";
+import AIChatPanel from "../components/AIChatPanel";
 import type { PythonChoice, PythonProgress } from "../types";
 
 const PROGRESS_KEY = "fgy_python_progress";
@@ -58,6 +59,7 @@ export default function PythonTrainPage() {
     {}
   );
   const [planDone, setPlanDone] = useLocalStorage<Record<string, { done: boolean; date: string }>>(PLAN_KEY, {});
+  const [aiChat, setAiChat] = useState<{ title: string; context: string } | null>(null);
 
   const cats = useMemo(() => {
     const seen: string[] = [];
@@ -284,6 +286,28 @@ export default function PythonTrainPage() {
                   })}
                 </div>
                 {done && <div className="py-explain">💡 {q.explain}</div>}
+                {done && (
+                  <button
+                    className="ai-ask-btn"
+                    onClick={() =>
+                      setAiChat({
+                        title: `AI 讲解 · 第 ${qIdx + 1} 题`,
+                        context: `题目（${curCat}）：
+${q.q}
+
+选项：
+${q.options.map((opt, i) => `${OPTS[i]}. ${opt}`).join("\n")}
+
+我的答案：${OPTS[picked!]}. ${q.options[picked!]}（${picked === q.ans ? "正确" : "错误"}）
+标准答案：${OPTS[q.ans]}. ${q.options[q.ans]}
+
+请详细讲解这道题的解题思路、考查的知识点（对应考试大纲章节）以及易错点。`,
+                      })
+                    }
+                  >
+                    🤖 AI 深度讲解
+                  </button>
+                )}
                 <div className="py-nav">
                   <button className="btn-today" disabled={qIdx === 0} onClick={() => setQIdx(qIdx - 1)}>
                     ← 上一题
@@ -429,10 +453,13 @@ export default function PythonTrainPage() {
       {tab === "problems" && (
         <div className="py-problem-list">
           {PYTHON_PROBLEMS.map((p) => (
-            <ProblemCard key={p.id} title={p.title} level={p.level} desc={p.desc} code={p.code} answer={p.answer} />
+            <ProblemCard key={p.id} title={p.title} level={p.level} desc={p.desc} code={p.code} answer={p.answer} onAsk={setAiChat} />
           ))}
         </div>
       )}
+
+      {/* AI 讲解对话面板 */}
+      {aiChat && <AIChatPanel title={aiChat.title} context={aiChat.context} onClose={() => setAiChat(null)} />}
 
       {/* 真题训练 */}
       {tab === "real" && (
@@ -547,7 +574,7 @@ export default function PythonTrainPage() {
                   .map((id) => PYTHON_PROBLEMS.find((p) => p.id === id))
                   .filter((p): p is (typeof PYTHON_PROBLEMS)[number] => Boolean(p))
                   .map((p) => (
-                    <ProblemCard key={p.id} title={p.title} level={p.level} desc={p.desc} code={p.code} answer={p.answer} />
+                    <ProblemCard key={p.id} title={p.title} level={p.level} desc={p.desc} code={p.code} answer={p.answer} onAsk={setAiChat} />
                   ))}
               </div>
               <div className="py-err-list">
@@ -584,7 +611,21 @@ export default function PythonTrainPage() {
   );
 }
 
-function ProblemCard({ title, level, desc, code, answer }: { title: string; level: string; desc: string; code: string; answer: string }) {
+function ProblemCard({
+  title,
+  level,
+  desc,
+  code,
+  answer,
+  onAsk,
+}: {
+  title: string;
+  level: string;
+  desc: string;
+  code: string;
+  answer: string;
+  onAsk?: (ctx: { title: string; context: string }) => void;
+}) {
   const [open, setOpen] = useState(false);
   return (
     <div className="card py-problem">
@@ -601,6 +642,30 @@ function ProblemCard({ title, level, desc, code, answer }: { title: string; leve
             <code>{code}</code>
           </pre>
           <div className="py-explain">💡 {answer}</div>
+          {onAsk && (
+            <button
+              className="ai-ask-btn"
+              onClick={() =>
+                onAsk({
+                  title: `AI 讲解 · ${title}`,
+                  context: `操作题（${level}）：《${title}》
+
+题目要求：
+${desc}
+
+参考代码：
+${code}
+
+考点解析：
+${answer}
+
+请讲解这道题的解题思路与关键步骤，指出考查的考试大纲知识点与易错点。`,
+                })
+              }
+            >
+              🤖 AI 讲解这道题
+            </button>
+          )}
           <PythonRunBox initialCode={code} />
         </div>
       )}
