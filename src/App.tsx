@@ -6,6 +6,8 @@ import TimetablePage from "./pages/TimetablePage";
 import ExamsPage from "./pages/ExamsPage";
 import PythonTrainPage from "./pages/PythonTrainPage";
 import AcademicPage from "./pages/AcademicPage";
+import BookshelfPage from "./pages/BookshelfPage";
+import CompetitionPage from "./pages/CompetitionPage";
 import GoalsPage from "./pages/GoalsPage";
 import SkillsPage from "./pages/SkillsPage";
 
@@ -15,6 +17,8 @@ const PAGES: Record<PanelId, ComponentType> = {
   exams: ExamsPage,
   python: PythonTrainPage,
   profile: AcademicPage,
+  books: BookshelfPage,
+  competition: CompetitionPage,
   goals: GoalsPage,
   skills: SkillsPage,
 };

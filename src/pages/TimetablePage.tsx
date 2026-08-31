@@ -19,12 +19,39 @@ export default function TimetablePage() {
   const [newName, setNewName] = useState("");
   const [newLoc, setNewLoc] = useState("");
 
-  // 首次使用默认课表（与旧版工作台同 key）
+  // 首次使用默认课表（与旧版工作台同 key）；版本升级时自动补全缺失教室
   useEffect(() => {
-    if (!localStorage.getItem(TT_SEED_KEY)) {
-      localStorage.setItem(TT_SEED_KEY, "1");
+    const seeded = localStorage.getItem(TT_SEED_KEY);
+    if (!seeded) {
+      localStorage.setItem(TT_SEED_KEY, "2");
       localStorage.setItem(TT_KEY, JSON.stringify(DEFAULT_TIMETABLE));
       setCourses(DEFAULT_TIMETABLE);
+    } else if (seeded !== "2") {
+      try {
+        const raw = localStorage.getItem(TT_KEY);
+        if (raw) {
+          const list = JSON.parse(raw) as Course[];
+          let changed = false;
+          const merged = list.map((c) => {
+            if (c.location) return c;
+            const def = DEFAULT_TIMETABLE.find(
+              (d) => d.name === c.name && d.day === c.day && d.start === c.start && d.end === c.end && d.parity === c.parity
+            );
+            if (def && def.location) {
+              changed = true;
+              return { ...c, location: def.location };
+            }
+            return c;
+          });
+          if (changed) {
+            localStorage.setItem(TT_KEY, JSON.stringify(merged));
+            setCourses(merged);
+          }
+        }
+      } catch {
+        /* 忽略损坏数据 */
+      }
+      localStorage.setItem(TT_SEED_KEY, "2");
     }
   }, [setCourses]);
 
@@ -130,7 +157,7 @@ export default function TimetablePage() {
             {Array.from({ length: PERIOD_COUNT }, (_, i) => i + 1).map((p) => (
               <div key={p} className="tt-period" style={{ gridColumn: 1, gridRow: p + 1 }}>
                 <span className="p-num">第{p}节</span>
-                <span className="p-time">{PERIOD_TIMES[p - 1]}</span>
+                <span className="p-time">{PERIOD_TIMES[p - 1][0]}-{PERIOD_TIMES[p - 1][1]}</span>
               </div>
             ))}
             {blocks.map((b, i) => (
@@ -152,7 +179,7 @@ export default function TimetablePage() {
             {occupied.map((cols, day) =>
               cols.map((used, p) =>
                 used ? null : (
-                  <div key={`${day}-${p}`} className="tt-cell" style={{ gridColumn: day + 2, gridRow: p + 1 }}>
+                  <div key={`${day}-${p}`} className="tt-cell" style={{ gridColumn: day + 2, gridRow: p + 2 }}>
                     <div className="cell empty" onClick={() => openAdd(day, p + 1)}>
                       ＋
                     </div>

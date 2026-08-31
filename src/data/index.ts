@@ -54,7 +54,7 @@ export const DEFAULT_TIMETABLE: Course[] = [
   { name: "仪器分析实验A", location: "", day: 5, start: 6, end: 8, weeks: "2-13周", parity: "" },
   { name: "有机化学实验A(一)", location: "", day: 0, start: 6, end: 8, weeks: "2-16周", parity: "" },
   { name: "学科前沿讲座", location: "友兰北B座302", day: 2, start: 7, end: 8, weeks: "1-9周", parity: "" },
-  { name: "化学软件与信息学", location: "", day: 0, start: 1, end: 4, weeks: "1-9周", parity: "" },
+  { name: "化学软件与信息学", location: "九章南B座407", day: 0, start: 1, end: 4, weeks: "1-9周", parity: "" },
   { name: "世界经典影片赏析", location: "友兰北B座308", day: 1, start: 9, end: 10, weeks: "1-18周", parity: "" },
 ];
 

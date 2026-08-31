@@ -61,7 +61,7 @@ function DayCourses({ selectedDate }: { selectedDate: string }) {
     <>
       {items.list.map((c, i) => {
         const range = c.end > c.start ? `${c.start}-${c.end}` : String(c.start);
-        const time = `${PERIOD_TIMES[c.start - 1] || ""}${c.end > c.start ? " - " + (PERIOD_TIMES[c.end - 1] || "") : ""}`;
+        const time = `${PERIOD_TIMES[c.start - 1]?.[0] || ""}${c.end > c.start ? " - " + (PERIOD_TIMES[c.end - 1]?.[0] || "") : ""}`;
         return (
           <div key={i} className="course-chip" style={{ background: COLORS[(c.day + c.start) % COLORS.length] }}>
             <span className="c-time">
