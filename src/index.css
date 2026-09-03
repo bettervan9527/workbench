@@ -368,6 +368,13 @@ ul.plain li::before {
 }
 
 /* 考试备战 */
+.section-subhead {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 24px 0 10px;
+  color: var(--text);
+}
+
 .exam-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
