@@ -219,8 +219,20 @@ export default function CalendarPage() {
 
   return (
     <>
-      <div className="page-title">日历日程</div>
-      <div className="page-desc">点击日期查看/添加当日安排，今日有安排会自动提醒</div>
+      <div className="page-head-row">
+        <div>
+          <div className="page-title">日历日程</div>
+          <div className="page-desc">已同步 2026-2027（1）5 门期末考试与每日复习安排，点击日期查看详情</div>
+        </div>
+        <a className="review-pack-cta" href="/review-2027-01-02/">
+          <span className="rpc-ico">📦</span>
+          <span className="rpc-text">
+            <strong>1月2日 手机复习包</strong>
+            <small>日程图 · 有机刷题网 · 物化/习概 PDF</small>
+          </span>
+          <span className="rpc-arrow">进入 →</span>
+        </a>
+      </div>
       <Countdown />
       <div className="cal-layout">
         <MonthCalendar
